@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Unknown Questions | {{ brand_name }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="hero hero-question">
+        <div class="badge">{{ brand_name }}</div>
+        <h1>Unknown Questions</h1>
+        <div class="subtitle">
+            รวมคำถามที่บอทยังตอบไม่ได้ เพื่อนำไปเพิ่มเป็น FAQ ใหม่และทำให้บอทตอบลูกค้าได้แม่นขึ้น
+        </div>
+    </div>
+
+    <div class="nav-buttons">
+        <a href="{{ url_for('admin_dashboard') }}">กลับ Dashboard</a>
+        <a href="{{ url_for('home') }}">หน้าแชท</a>
+        <a href="{{ url_for('view_logs') }}">ดู Logs ทั้งหมด</a>
+        <a href="{{ url_for('add_faq_page') }}" class="gold-link">เพิ่ม FAQ ใหม่</a>
+        <form method="POST" action="{{ url_for('clear_unknown_logs') }}" class="inline-form" onsubmit="return confirm('ต้องการเคลียร์คำถามที่บอทยังตอบไม่ได้ใช่ไหม?')">
+            <button class="danger-button" type="submit">เคลียร์ Unknown</button>
+        </form>
+    </div>
+
+    {% if unknown_lines %}
+        {% for item in unknown_lines %}
+            <div class="unknown-item">
+                <div class="unknown-text">
+                    <div><strong>เวลา:</strong> {{ item.datetime }}</div>
+                    <div><strong>คำถามลูกค้า:</strong> {{ item.customer_message }}</div>
+                    <div><strong>คำตอบบอท:</strong> {{ item.bot_reply }}</div>
+                </div>
+                <a class="gold-link" href="{{ url_for('add_faq_page') }}?keyword={{ item.question_url }}">นำคำถามนี้ไปเพิ่ม FAQ</a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty">ยังไม่มีคำถามที่บอทยังตอบไม่ได้</div>
+    {% endif %}
+</div>
+{% endblock %}

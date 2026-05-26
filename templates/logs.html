@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Chat Logs | {{ brand_name }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="hero">
+        <div class="badge">{{ brand_name }}</div>
+        <h1>Chat Logs</h1>
+        <div class="subtitle">ประวัติคำถามลูกค้าและคำตอบของบอททั้งหมด สามารถดาวน์โหลดเป็น CSV เพื่อนำไปเปิดใน Excel ได้</div>
+    </div>
+
+    <div class="nav-buttons">
+        <a href="{{ url_for('admin_dashboard') }}">กลับ Dashboard</a>
+        <a href="{{ url_for('home') }}">หน้าแชท</a>
+        <a href="{{ url_for('unknown_logs') }}">ดู Unknown</a>
+        <a class="gold-link" href="{{ url_for('export_logs') }}">ดาวน์โหลด CSV</a>
+    </div>
+
+    {% if logs %}
+        {% for log in logs %}
+            <div class="log-item">
+                <div class="log-time">{{ log.datetime or "ไม่พบเวลา" }}</div>
+                <div><strong>ลูกค้า:</strong> {{ log.customer_message }}</div>
+                <div><strong>Bot:</strong> {{ log.bot_reply }}</div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty">ยังไม่มีประวัติการแชท</div>
+    {% endif %}
+</div>
+{% endblock %}

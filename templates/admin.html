@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | {{ brand_name }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="hero">
+        <div class="brand-badge">{{ brand_name }}</div>
+        <h1>Chatbot Admin Dashboard</h1>
+        <div class="subtitle">
+            ระบบหลังบ้านสำหรับจัดการแชทบอทร้านป้ายไฟ ดูคำถามลูกค้า เพิ่ม FAQ แก้ไขข้อมูล และดาวน์โหลดประวัติแชทเพื่อวิเคราะห์ต่อ
+        </div>
+
+        <div class="status-row">
+            <span class="status">● ระบบพร้อมใช้งาน</span>
+            <span class="status">Online Ready</span>
+            <span class="status">FAQ Auto Reply</span>
+            <a class="status status-link" href="{{ url_for('logout') }}">ออกจากระบบ</a>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number">{{ stats.total_chats }}</div>
+            <div class="stat-label">Chat ทั้งหมด</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-number">{{ stats.unknown_chats }}</div>
+            <div class="stat-label">Unknown Questions</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-number">{{ stats.total_faqs }}</div>
+            <div class="stat-label">FAQ ทั้งหมด</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-number">{{ stats.today_chats }}</div>
+            <div class="stat-label">คำถามวันนี้</div>
+        </div>
+    </div>
+
+    <div class="section-title">เมนูจัดการระบบ</div>
+
+    <div class="grid">
+        <div class="card">
+            <h3>หน้าแชทลูกค้า</h3>
+            <p>ทดสอบการคุยกับบอทในมุมมองของลูกค้าจริง</p>
+            <a href="{{ url_for('home') }}">เปิดหน้าแชท</a>
+        </div>
+
+        <div class="card">
+            <h3>Chat Logs</h3>
+            <p>ดูประวัติคำถามลูกค้าและคำตอบของบอททั้งหมด</p>
+            <a href="{{ url_for('view_logs') }}">ดู Logs</a>
+        </div>
+
+        <div class="card">
+            <h3>Unknown Questions</h3>
+            <p>ดูคำถามที่บอทยังตอบไม่ได้ เพื่อนำไปเพิ่ม FAQ</p>
+            <a href="{{ url_for('unknown_logs') }}">ดู Unknown</a>
+        </div>
+
+        <div class="card">
+            <h3>เพิ่ม FAQ ใหม่</h3>
+            <p>เพิ่มคำถามและคำตอบใหม่ให้บอทผ่านหน้าเว็บ</p>
+            <a href="{{ url_for('add_faq_page') }}" class="gold-link">เพิ่ม FAQ</a>
+        </div>
+
+        <div class="card">
+            <h3>จัดการ FAQ</h3>
+            <p>ดู ค้นหา แก้ไข หรือลบ FAQ ทั้งหมดในระบบ</p>
+            <a href="{{ url_for('view_faqs') }}">จัดการ FAQ</a>
+        </div>
+
+        <div class="card">
+            <h3>Export Logs</h3>
+            <p>ดาวน์โหลดประวัติแชทเป็นไฟล์ CSV สำหรับเปิดใน Excel</p>
+            <a href="{{ url_for('export_logs') }}" class="gold-link">ดาวน์โหลด CSV</a>
+        </div>
+    </div>
+
+    <div class="footer-note left">
+        หมายเหตุ: ถ้านำขึ้น Render Free ไฟล์ข้อมูลที่เขียนเพิ่มบน server อาจไม่ถาวร แนะนำตั้ง DATA_DIR ไปที่ Persistent Disk หรืออัปเกรดไปใช้ฐานข้อมูลในเวอร์ชันต่อไป
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: 99-nine-led-chatbot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        value: change-me-now
+      - key: DATA_DIR
+        value: /var/data

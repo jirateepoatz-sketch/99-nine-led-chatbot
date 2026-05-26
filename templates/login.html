@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Login | {{ brand_name }}{% endblock %}
+
+{% block content %}
+<div class="container narrow">
+    <div class="hero">
+        <div class="badge">{{ brand_name }}</div>
+        <h1>Admin Login</h1>
+        <div class="subtitle">เข้าสู่ระบบหลังบ้านเพื่อจัดการ FAQ, Logs และ Unknown Questions</div>
+    </div>
+
+    <form method="POST" class="form-card">
+        <input type="hidden" name="next" value="{{ next_url }}">
+
+        <label>Username</label>
+        <input name="username" autocomplete="username" placeholder="admin">
+
+        <label>Password</label>
+        <input name="password" type="password" autocomplete="current-password" placeholder="กรอกรหัสผ่าน">
+
+        <button class="save-btn" type="submit">เข้าสู่ระบบ</button>
+    </form>
+
+    <div class="nav">
+        <a href="{{ url_for('home') }}">กลับหน้าแชท</a>
+    </div>
+
+    <div class="footer-note left">
+        ค่าเริ่มต้นสำหรับทดสอบคือ username: <strong>admin</strong> และ password: <strong>change-me-now</strong><br>
+        ก่อนใช้งานจริงให้เปลี่ยนผ่าน Environment Variables: ADMIN_USERNAME, ADMIN_PASSWORD, SECRET_KEY
+    </div>
+</div>
+{% endblock %}

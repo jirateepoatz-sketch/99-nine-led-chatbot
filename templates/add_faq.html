@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Add FAQ | {{ brand_name }}{% endblock %}
+
+{% block content %}
+<div class="container narrow">
+    <div class="hero hero-faq">
+        <div class="badge">{{ brand_name }}</div>
+        <h1>เพิ่ม FAQ ใหม่</h1>
+        <div class="subtitle">
+            เพิ่มคำถามและคำตอบใหม่ให้บอท เพื่อให้ระบบตอบลูกค้าได้แม่นขึ้นโดยไม่ต้องแก้ไฟล์ faq.json เอง
+        </div>
+    </div>
+
+    <div class="form-card">
+        <label>Keywords</label>
+        <input id="keywords" value="{{ prefill_keyword }}" placeholder="เช่น ด่วน, งานด่วน, เร่งผลิต">
+        <div class="help-text">
+            ใส่คำที่ลูกค้ามักพิมพ์ได้หลายคำ โดยคั่นด้วย comma เช่น โปร, โปรโมชั่น, ส่วนลด
+        </div>
+
+        <label>Answer</label>
+        <textarea id="answer" placeholder="พิมพ์คำตอบที่ต้องการให้บอทตอบ"></textarea>
+        <div class="help-text">
+            เขียนเป็นภาษาที่ใช้ตอบลูกค้าจริง เช่น สุภาพ กระชับ และชัดเจน
+        </div>
+
+        <button class="save-btn" onclick="saveFaq()">บันทึก FAQ</button>
+
+        <p id="result"></p>
+    </div>
+
+    <div class="nav">
+        <a href="{{ url_for('admin_dashboard') }}">กลับ Dashboard</a>
+        <a href="{{ url_for('home') }}">หน้าแชท</a>
+        <a href="{{ url_for('unknown_logs') }}">ดู Unknown</a>
+        <a href="{{ url_for('view_faqs') }}" class="gold-link">จัดการ FAQ</a>
+        <a href="{{ url_for('view_logs') }}">ดู Logs</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='faq.js') }}"></script>
+{% endblock %}

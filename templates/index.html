@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ brand_name }} Assistant{% endblock %}
+
+{% block content %}
+<div class="top-admin">
+    <a href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a>
+</div>
+
+<div class="page-wrap">
+    <div class="brand-card">
+        <div class="brand-badge">{{ brand_name }}</div>
+        <h1>ผู้ช่วยตอบคำถามร้านป้ายไฟ</h1>
+        <p>สอบถามราคา รูปแบบป้าย ระยะเวลาผลิต การจัดส่ง และข้อมูลติดตั้งได้เลยค่ะ</p>
+    </div>
+
+    <div class="chat-container">
+        <div class="chat-status">
+            <span><span class="status-dot">●</span> ระบบพร้อมตอบคำถาม</span>
+            <span>FAQ Auto Reply</span>
+        </div>
+
+        <div class="chat-box" id="chatBox">
+            <div class="message bot-message">
+                สวัสดีค่ะ ยินดีต้อนรับสู่ 99 Nine LED Lightbox สนใจสอบถามเรื่องราคา รูปแบบป้าย ระยะเวลาผลิต หรือการจัดส่งได้เลยค่ะ
+            </div>
+        </div>
+
+        <div class="quick-buttons">
+            <button onclick="quickAsk('ราคาเท่าไร')">ราคา</button>
+            <button onclick="quickAsk('ทำกี่วัน')">ระยะเวลาผลิต</button>
+            <button onclick="quickAsk('มีแบบป้ายอะไรบ้าง')">แบบป้าย</button>
+            <button onclick="quickAsk('ส่งต่างจังหวัดไหม')">จัดส่ง</button>
+            <button onclick="quickAsk('ใช้ไฟบ้านได้ไหม')">ไฟบ้าน</button>
+            <button onclick="quickAsk('ขอคุยกับแอดมิน')">แอดมิน</button>
+        </div>
+
+        <div class="chat-input-area">
+            <input id="message" placeholder="พิมพ์คำถามของคุณ...">
+            <button class="send-btn" onclick="sendMessage()">ส่ง</button>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        ระบบตอบคำถามอัตโนมัติสำหรับข้อมูลเบื้องต้น หากต้องการรายละเอียดเฉพาะงาน กรุณาติดต่อแอดมิน
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='chat.js') }}"></script>
+{% endblock %}

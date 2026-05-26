@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}FAQ Manager | {{ brand_name }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="hero hero-faq">
+        <div class="badge">{{ brand_name }}</div>
+        <h1>FAQ Manager</h1>
+        <div class="subtitle">
+            จัดการคลังคำถามและคำตอบของแชทบอท ค้นหา แก้ไข หรือลบ FAQ เพื่อให้บอทตอบลูกค้าได้แม่นยำขึ้น
+        </div>
+    </div>
+
+    <div class="search-box">
+        <form method="GET" action="{{ url_for('view_faqs') }}">
+            <input name="q" value="{{ search_query }}" placeholder="ค้นหา FAQ เช่น ราคา, ส่ง, ด่วน, ไฟบ้าน">
+            <button type="submit">ค้นหา</button>
+            <a href="{{ url_for('view_faqs') }}">ล้างค้นหา</a>
+        </form>
+    </div>
+
+    <div class="nav-buttons">
+        <a href="{{ url_for('admin_dashboard') }}">กลับ Dashboard</a>
+        <a href="{{ url_for('home') }}">หน้าแชท</a>
+        <a href="{{ url_for('add_faq_page') }}" class="gold-link">เพิ่ม FAQ ใหม่</a>
+        <a href="{{ url_for('unknown_logs') }}">ดู Unknown</a>
+        <a href="{{ url_for('view_logs') }}">ดู Logs</a>
+    </div>
+
+    {% if faqs %}
+        {% for faq in faqs %}
+            <div class="faq-item">
+                <div class="faq-top">
+                    <div class="faq-number">FAQ #{{ faq.number }}</div>
+                    <div class="faq-actions">
+                        <a href="{{ url_for('edit_faq', index=faq.index) }}">แก้ไข</a>
+                        <form method="POST" action="{{ url_for('delete_faq', index=faq.index) }}" class="inline-form" onsubmit="return confirm('ต้องการลบ FAQ นี้ใช่ไหม?')">
+                            <button class="danger-button small" type="submit">ลบ</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="faq-content">
+                    <div class="label">Keywords</div>
+                    <div class="keywords">{{ faq.keywords }}</div>
+
+                    <div class="label">Answer</div>
+                    <div class="answer">{{ faq.answer }}</div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty">ยังไม่มี FAQ ที่ตรงกับคำค้นหา หรือยังไม่มี FAQ ในระบบ</div>
+    {% endif %}
+</div>
+{% endblock %}

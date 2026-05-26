@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Edit FAQ | {{ brand_name }}{% endblock %}
+
+{% block content %}
+<div class="container narrow">
+    <div class="hero hero-faq">
+        <div class="badge">{{ brand_name }}</div>
+        <h1>แก้ไข FAQ #{{ index + 1 }}</h1>
+        <div class="subtitle">แก้ Keywords และ Answer แล้วกดบันทึก</div>
+    </div>
+
+    <form method="POST" class="form-card">
+        <label>Keywords</label>
+        <input name="keywords" value="{{ keywords_text }}" placeholder="เช่น ราคา, กี่บาท, เท่าไร">
+
+        <label>Answer</label>
+        <textarea name="answer" placeholder="พิมพ์คำตอบที่ต้องการให้บอทตอบ">{{ answer }}</textarea>
+
+        <button class="save-btn" type="submit">บันทึกการแก้ไข</button>
+    </form>
+
+    <div class="nav">
+        <a href="{{ url_for('view_faqs') }}">กลับไปหน้า FAQ Manager</a>
+        <a href="{{ url_for('admin_dashboard') }}">กลับ Dashboard</a>
+        <a href="{{ url_for('home') }}">กลับหน้าแชท</a>
+    </div>
+</div>
+{% endblock %}
